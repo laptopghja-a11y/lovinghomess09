@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معلومات كلبك | Loving Homes</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f5f5f5;
+text-align:center;
+}
+
+header{
+background:#b89ea7;
+color:white;
+padding:20px;
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+max-width:1000px;
+margin:auto;
+}
+
+.nav-links{
+list-style:none;
+display:flex;
+gap:15px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+font-weight:bold;
+}
+
+.btn{
+padding:10px 20px;
+background:#cc9696;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+text-decoration:none;
+display:inline-block;
+margin:20px;
+}
+
+.formBox{
+background:white;
+padding:25px;
+max-width:500px;
+margin:auto;
+border-radius:10px;
+box-shadow:0 4px 10px rgb(202, 91, 91);
+}
+
+form{
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+input, textarea{
+padding:10px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+.mapBox{
+margin:40px auto;
+max-width:900px;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 4px 10px rgb(182, 86, 86);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<nav class="navbar">
+
+<div>
+🐾 Loving Homes
+</div>
+
+
+<ul class="nav-links">
+
+<li><a href="index.html">الرئيسية</a></li>
+
+<li><a href="facilities.html">العيادة</a></li>
+
+<li><a href="grooming.html">الحلاقة</a></li>
+
+<li><a href="packages.html">الحزم</a></li>
+
+<li><a href="videos.html">الفيديوهات</a></li>
+
+<li><a href="outdoor.html">التوصيل</a></li>
+
+</ul>
+
+</nav>
+
+</header>
+
+<h2>📍 ابحث عن موقع الفندق</h2>
+
+<div class="mapSearch">
+
+<input
+type="text"
+id="locationInput"
+placeholder="اكتب اسم المكان..."
+>
+
+<button onclick="searchLocation()" class="btn">
+بحث
+</button>
+
+</div>
+
+<div class="mapBox">
+
+<iframe
+id="mapFrame"
+src="https://www.google.com/maps?q=Amman&output=embed"
+width="100%"
+height="350"
+style="border:0;"
+loading="lazy">
+</iframe>
+
+</div>
+
+<script>
+
+function searchLocation(){
+
+let location =
+document.getElementById("locationInput").value;
+
+document.getElementById("mapFrame").src =
+"https://www.google.com/maps?q=" + location + "&output=embed";
+
+}
+
+</script>
+
+<a href="index.html" class="btn">⬅ الرجوع للصفحة الرئيسية</a>
+
+<h1>أدخل معلومات كلبك 🐶</h1>
+
+<div class="formBox">
+
+<form>
+
+<label>اسم الكلب</label>
+<input type="text" required>
+
+<label>عمر الكلب</label>
+<input type="number" required>
+
+<label>نوع الكلب</label>
+<input type="text" placeholder="مثل: هاسكي / جولدن">
+
+<label>الحالة الصحية</label>
+<input type="text" placeholder="هل لديه مرض أو حساسية؟">
+
+<label>اسم المالك</label>
+<input type="text" required>
+
+<label>رقم الهاتف</label>
+<input type="tel" required>
+
+<label>موعد الوصول للفندق</label>
+<input type="date" required>
+
+<label>ملاحظات إضافية</label>
+<textarea placeholder="اكتب أي معلومات إضافية"></textarea>
+
+<button type="submit" class="btn">
+تم إرسال المعلومات
+</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>
